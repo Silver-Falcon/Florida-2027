@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Florida from above</title>
+  <meta name="description" content="Fly over Florida: satellite map, street level, 21 places worth seeing and an auto tour.">
+  <meta name="history-home" content="device">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0d2f45">
+  <meta name="apple-mobile-web-app-title" content="Florida">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='6' y='6' width='20' height='20' rx='3' transform='rotate(45 16 16)' fill='%23ffc52e' stroke='%2316181d' stroke-width='2'/></svg>">
+  <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="map" aria-label="Satellite map of Florida"></div>
+
+  <aside id="panel" class="sign" aria-label="Places">
+    <header class="masthead">
+      <h1>Florida <span>from above</span></h1>
+      <button id="panel-toggle" class="quiet" aria-expanded="true" aria-controls="panel-body">Hide</button>
+    </header>
+    <div id="panel-body">
+      <div id="search" role="search">
+        <form id="search-form">
+          <label class="visually-hidden" for="search-input">Search for a place in Florida</label>
+          <input id="search-input" type="search" placeholder="Search for a place in Florida" autocomplete="off" spellcheck="false" enterkeyhint="search">
+          <ul id="search-results" aria-live="polite"></ul>
+        </form>
+        <button id="history-toggle" aria-expanded="false" aria-controls="history-list"><span>Favorites and recent searches (<span id="history-count">0</span>)</span></button>
+        <p id="history-problem" role="alert" hidden></p>
+        <ul id="history-list" hidden></ul>
+      </div>
+      <div id="list-view">
+        <div id="filters" role="group" aria-label="Show only"></div>
+        <ul id="place-list"></ul>
+      </div>
+      <article id="detail-view" hidden></article>
+    </div>
+  </aside>
+
+  <nav id="ladder" class="sign" aria-label="Zoom">
+    <output id="altitude" title="Camera height above the ground"></output>
+    <button id="zoom-in" class="square" aria-label="Zoom in">+</button>
+    <div class="rail">
+      <input id="zoom-range" type="range" min="4.6" max="20" step="0.05" aria-label="Zoom level">
+      <div id="zoom-stops"></div>
+    </div>
+    <button id="zoom-out" class="square" aria-label="Zoom out">−</button>
+    <button id="tilt" class="square small" aria-pressed="false">Tilt</button>
+    <button id="north" class="square small" aria-label="Point the map north">N</button>
+    <button id="street-pick" class="square small street" aria-pressed="false">Street</button>
+  </nav>
+
+  <section id="tour" class="sign" aria-label="Auto tour">
+    <div id="tour-idle">
+      <label for="tour-route">Auto tour</label>
+      <select id="tour-route"></select>
+      <button id="tour-start" class="go">Start tour</button>
+    </div>
+    <div id="tour-live" hidden>
+      <ol id="tour-progress" aria-hidden="true"></ol>
+      <div class="tour-row">
+        <p id="tour-status" aria-live="polite"><strong></strong><span></span></p>
+        <div class="tour-buttons">
+          <button id="tour-prev" class="square" aria-label="Previous stop"><svg viewBox="0 0 20 20"><path d="M5 4v12M16 4 7.500 10l8.500 6z"/></svg></button>
+          <button id="tour-pause" class="square go"></button>
+          <button id="tour-next" class="square" aria-label="Next stop"><svg viewBox="0 0 20 20"><path d="M15 4v12M4 4l8.500 6L4 16z"/></svg></button>
+          <button id="tour-end" class="quiet">End</button>
+        </div>
+      </div>
+    </div>
+    <div class="tour-options">
+      <label><input id="tour-street" type="checkbox"> Visit street level at each stop</label>
+      <label>Pace
+        <select id="tour-pace">
+          <option value="slow">Slow</option>
+          <option value="normal" selected>Normal</option>
+          <option value="fast">Fast</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <section id="street" aria-label="Street level" hidden>
+    <div id="street-frame"></div>
+    <footer>
+      <p><strong id="street-title"></strong><span>Drag to look around. All black means Google has no photos at this spot.</span></p>
+      <button id="street-close" class="go">Back to the sky</button>
+    </footer>
+  </section>
+
+  <div id="toast" role="status" hidden></div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

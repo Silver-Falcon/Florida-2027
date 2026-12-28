@@ -1,0 +1,11 @@
+{
+  "id": "R117955",
+  "name": "Fort Lauderdale",
+  "detail": "Broward County",
+  "kind": "city",
+  "at": [-80.1433786, 26.1223084],
+  "extent": [-80.2036371, 26.079607, -80.0871487, 26.21192],
+  "favorite": true,
+  "favoritedAt": 0,
+  "searchedAt": 0
+}
