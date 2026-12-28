@@ -2,6 +2,7 @@ import { CATEGORIES, PLACES } from './places.js';
 import { PHOTOS } from './photos.js';
 import { createMap, Marker, STATE_BOUNDS, cameraHeightFeet, milesBetween, nearestRoadPoint } from './map.js';
 import { createTour, sleep } from './tour.js';
+import { createVoice } from './voice.js';
 import { setUpSearch } from './search.js';
 import { prepareStreet, revealStreet, closeStreet, isStreetOpen } from './street.js';
 
@@ -29,6 +30,8 @@ let foundPin = null;
 let orbitFrame = 0;
 let picking = false;
 let toastTimer = 0;
+let voiceOn = true;
+let welcomeDue = false;
 
 // ---------- Camera ----------
 
@@ -318,10 +321,20 @@ function renderRoutes() {
 
 const tour = createTour({
   visit: {
-    fly: async (place, ms, signal) => { select(place); flyToPlace(place, ms); await arrival(signal); },
-    look: async (_place, ms, signal) => {
+    fly: async (place, ms, signal) => {
+      select(place);
+      flyToPlace(place, ms);
+      if (voiceOn) voice.prepare(place.id);
+      const welcome = welcomeDue && voiceOn ? voice.say('welcome', signal) : null;
+      welcomeDue = false;
+      await Promise.all([arrival(signal), welcome]);
+    },
+    lookTime: (place, ms) => (voiceOn ? Math.max(ms, voice.milliseconds(place.id)) : ms),
+    look: async (place, ms, signal) => {
       startOrbit();
-      try { await sleep(ms, signal); } finally { stopOrbit(); }
+      const next = tour.state.stops[tour.state.index + 1];
+      if (voiceOn && next) voice.prepare(next.id);
+      try { await Promise.all([sleep(ms, signal), voiceOn ? voice.say(place.id, signal) : null]); } finally { stopOrbit(); }
     },
     street: async (place, ms, signal) => { await goToStreet(place.street, place.name, signal); await sleep(ms, signal); },
     leaveStreet: closeStreet,
@@ -329,18 +342,27 @@ const tour = createTour({
   onChange: renderTour,
 });
 
+const voice = createVoice({ onProblem: (message) => toast(message), onInterrupted: () => tour.pause() });
+
+function setVoice(on) {
+  voiceOn = on;
+  voice.setMuted(!on);
+  $('tour-voice').setAttribute('aria-pressed', on);
+  $('tour-voice-choice').checked = on;
+}
+
 function renderTour({ status, stops, index, phase, phaseMs, finished }) {
   const live = status !== 'idle';
   $('tour-idle').hidden = live;
   $('tour-live').hidden = !live;
   document.body.classList.toggle('touring', live);
-  if (finished) { select(null); showWholeState(); toast('That was the last stop.'); }
+  if (finished) { select(null); showWholeState(); toast('That was the last stop.'); if (voiceOn) voice.say('goodbye'); }
   if (!live) return;
 
   const next = stops[index + 1];
   $('tour-status').querySelector('strong').textContent = `${index + 1} of ${stops.length}: ${stops[index].name}`;
   $('tour-status').querySelector('span').textContent = next
-    ? `Next: ${next.name}, ${Math.round(milesBetween(stops[index].at, next.at))} miles`
+    ? `Next: ${next.name}, ${Math.round(milesBetween(stops[index].at, next.at))} mi`
     : 'Last stop';
   $('tour-pause').setAttribute('aria-label', status === 'playing' ? 'Pause tour' : 'Resume tour');
   $('tour-pause').innerHTML = status === 'playing'
@@ -416,12 +438,16 @@ function wireControls() {
     setPicking(false);
     clearFoundPin();
     openPanel(!narrow.matches || !$('panel').classList.contains('closed'));
+    voice.unlock();
+    welcomeDue = true;
     tour.start(ROUTES[$('tour-route').value].stops());
   });
   $('tour-pause').addEventListener('click', () => (tour.state.status === 'playing' ? tour.pause() : tour.resume()));
-  $('tour-prev').addEventListener('click', () => tour.jump(-1));
-  $('tour-next').addEventListener('click', () => tour.jump(1));
+  $('tour-prev').addEventListener('click', () => { tour.jump(-1); voice.startFresh(); });
+  $('tour-next').addEventListener('click', () => { tour.jump(1); voice.startFresh(); });
   $('tour-end').addEventListener('click', () => { tour.stop(); stopOrbit(); });
+  $('tour-voice').addEventListener('click', () => setVoice(!voiceOn));
+  $('tour-voice-choice').addEventListener('change', (event) => setVoice(event.target.checked));
   $('tour-pace').addEventListener('change', (event) => tour.set({ pace: event.target.value }));
   $('tour-street').addEventListener('change', (event) => tour.set({ street: event.target.checked }));
 }

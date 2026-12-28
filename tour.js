@@ -4,7 +4,7 @@ export const PACES = {
   fast: { fly: 4000, look: 5000, street: 7000 },
 };
 
-// `visit` is { fly, look, street, leaveStreet }: the camera moves the tour plays, each taking an AbortSignal.
+// `visit` is { fly, look, lookTime, street, leaveStreet }: the camera moves the tour plays; fly, look and street take an AbortSignal.
 export function createTour({ visit, onChange }) {
   const state = { status: 'idle', stops: [], index: 0, phase: null, pace: 'normal', street: false };
   let run = null;
@@ -34,8 +34,9 @@ export function createTour({ visit, onChange }) {
     visit.leaveStreet();
     update({ status: 'playing', index, phase: 'fly', phaseMs: pace.fly });
     await visit.fly(place, pace.fly, signal);
-    update({ phase: 'look', phaseMs: pace.look });
-    await visit.look(place, pace.look, signal);
+    const lookMs = visit.lookTime(place, pace.look);
+    update({ phase: 'look', phaseMs: lookMs });
+    await visit.look(place, lookMs, signal);
     if (!state.street) return;
     update({ phase: 'street', phaseMs: pace.street });
     await visit.street(place, pace.street, signal);

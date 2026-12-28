@@ -172,6 +172,9 @@ input[type=checkbox] { width: 16px; height: 16px; margin: -2px 0 0; accent-color
 .tour-buttons { display: flex; gap: 3px; flex: none; align-items: center; }
 .tour-buttons .go { padding: 0; }
 .tour-buttons svg { fill: currentColor; }
+#tour-voice .waves, #tour-voice .cross { fill: none; }
+#tour-voice[aria-pressed=true] .cross, #tour-voice[aria-pressed=false] .waves { display: none; }
+#tour-voice[aria-pressed=false] { color: var(--soft); }
 #tour-progress { list-style: none; display: flex; gap: 3px; margin: 0 0 10px; padding: 0; }
 #tour-progress li { flex: 1; height: 5px; border-radius: 2px; background: var(--line); overflow: hidden; }
 #tour-progress .done { background: var(--ink); }

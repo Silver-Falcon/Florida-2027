@@ -69,12 +69,14 @@
           <button id="tour-prev" class="square" aria-label="Previous stop"><svg viewBox="0 0 20 20"><path d="M5 4v12M16 4 7.500 10l8.500 6z"/></svg></button>
           <button id="tour-pause" class="square go"></button>
           <button id="tour-next" class="square" aria-label="Next stop"><svg viewBox="0 0 20 20"><path d="M15 4v12M4 4l8.500 6L4 16z"/></svg></button>
+          <button id="tour-voice" class="square" aria-pressed="true" aria-label="Guide’s voice" title="Guide’s voice"><svg viewBox="0 0 20 20"><path class="solid" d="M3 8v4h3l4 3.5v-11L6 8z"/><path class="waves" d="M13 7.5a3.5 3.5 0 0 1 0 5M15.3 5.2a6.8 6.8 0 0 1 0 9.6"/><path class="cross" d="M13 8l4.500 4.500M17.500 8L13 12.500"/></svg></button>
           <button id="tour-end" class="quiet">End</button>
         </div>
       </div>
     </div>
     <div class="tour-options">
-      <label><input id="tour-street" type="checkbox"> Visit street level at each stop</label>
+      <label><input id="tour-street" type="checkbox"> Street level at each stop</label>
+      <label><input id="tour-voice-choice" type="checkbox" checked> Guide’s voice</label>
       <label>Pace
         <select id="tour-pace">
           <option value="slow">Slow</option>

@@ -1,0 +1,94 @@
+{
+  "welcome": {
+    "seconds": 4.3,
+    "text": "Welcome to Florida from above. Sit back and enjoy the flight."
+  },
+  "goodbye": {
+    "seconds": 3.42,
+    "text": "That was our last stop. Thanks for flying with me."
+  },
+  "pickens": {
+    "seconds": 21.6,
+    "text": "Fort Pickens. A five-sided brick fort that guarded Pensacola Bay. Builders laid 21.5 million bricks between 1829 and 1834. It is the largest of the four forts that protected the bay and its navy yard, and one of the few in the South that stayed in Union hands through the whole Civil War."
+  },
+  "wakulla": {
+    "seconds": 14.95,
+    "text": "Wakulla Springs. A deep spring with mastodon bones on its floor. Fossils of mastodons lie in full view about 190 feet down, and divers have found the remains of other extinct mammals far back in the cave."
+  },
+  "castillo": {
+    "seconds": 20.35,
+    "text": "Castillo de San Marcos. The oldest masonry fort in the continental United States. Spain ordered a stone fort after an English raid in 1668 wrecked much of St. Augustine. The first coquina blocks were laid in 1672, 107 years after the city was founded."
+  },
+  "daytona": {
+    "seconds": 18.62,
+    "text": "Daytona International Speedway. Home of the Daytona 500 since 1959. NASCAR founder Bill France Sr. built the track to replace races held on the old beach road course. Its steep banking allowed higher speeds and gave fans a better view of the cars."
+  },
+  "vab": {
+    "seconds": 13.18,
+    "text": "Vehicle Assembly Building. Where NASA stacks its Moon rockets upright. The Saturn V, the Space Shuttle and the Space Launch System were all put together here, standing up, on mobile launch platforms."
+  },
+  "castle": {
+    "seconds": 17.1,
+    "text": "Magic Kingdom. Cinderella Castle, at the center of Walt Disney World. The park opened on October 1, 1971, modeled after Disneyland in California. The castle is inspired by the 1950 animated film."
+  },
+  "bok": {
+    "seconds": 15.3,
+    "text": "Bok Tower Gardens. A singing tower on one of the highest points of the peninsula. Edward Bok created the garden and bird sanctuary in the 1920s. Its 205-foot Singing Tower holds a 60-bell carillon."
+  },
+  "weeki": {
+    "seconds": 16.93,
+    "text": "Weeki Wachee Springs. Mermaids perform underwater in a natural spring. Stunt swimmer Newt Perry started the show in 1947, using air hoses so performers could breathe underwater. The audience watches as if looking into an aquarium."
+  },
+  "dali": {
+    "seconds": 15.65,
+    "text": "The Dalí Museum. Glass bubbles bursting out of a hurricane-proof concrete box. The collection grew out of one couple’s 40-year friendship with Salvador Dalí. The Morses showed it at home in Ohio before St. Petersburg offered it a place."
+  },
+  "skyway": {
+    "seconds": 14.62,
+    "text": "Sunshine Skyway Bridge. A cable-stayed bridge across the mouth of Tampa Bay. It carries Interstate 275 and U.S. 19 between St. Petersburg and Manatee County, crossing three counties on the way."
+  },
+  "cadzan": {
+    "seconds": 14.85,
+    "text": "Cà d’Zan. A circus owner’s Venetian palace on Sarasota Bay. John and Mable Ringling built it as a winter retreat after falling for Venice. Its Gothic arches and terra cotta tracery copy the palaces there."
+  },
+  "sanibel": {
+    "seconds": 13.88,
+    "text": "Sanibel Island Light. An iron lighthouse on the island’s eastern tip. It was one of the first lighthouses on the Gulf coast north of Key West, built to guide ships into San Carlos Bay for the port of Punta Rassa."
+  },
+  "jupiter": {
+    "seconds": 16.18,
+    "text": "Jupiter Inlet Light. A brick lighthouse on a natural sand dune. The inlet silted shut in 1854, so every building supply had to come down the Indian River in light boats. The Third Seminole War then stopped work for two years."
+  },
+  "whitehall": {
+    "seconds": 13.15,
+    "text": "Whitehall. Henry Flagler’s 75-room Gilded Age mansion. Flagler did much to turn Florida into a tourist destination. Carrère and Hastings designed the house for him in the Beaux-Arts style."
+  },
+  "ocean": {
+    "seconds": 14.75,
+    "text": "Art Deco District. The largest collection of Art Deco buildings in the world. Most of South Beach went up between the Great Depression and the early 1940s, in styles nicknamed Streamline, Tropical and Med-Deco."
+  },
+  "vizcaya": {
+    "seconds": 17.2,
+    "text": "Vizcaya. An Italian villa and gardens on Biscayne Bay. James Deering, of the International Harvester fortune, moved in on Christmas Day 1916, arriving on his yacht Nepenthe. He wintered here until his death in 1925."
+  },
+  "shark": {
+    "seconds": 14.75,
+    "text": "Shark Valley. A lookout tower over the river of grass. Sawgrass prairie floods here in the rainy season and drains slowly toward the Gulf. Its Mikasuki name, Pa-Hay-Okee, gave the Everglades the nickname “river of grass”."
+  },
+  "coral": {
+    "seconds": 14.18,
+    "text": "Coral Castle. One man carved it from 1,100 tons of stone. Edward Leedskalnin worked on it for more than 28 years and let nobody watch. He even moved the pieces ten miles north from Florida City."
+  },
+  "seven": {
+    "seconds": 18.73,
+    "text": "Seven Mile Bridge. Two bridges side by side over open water. The older one was built from 1909 to 1912 for Henry Flagler’s railroad to Key West. After the 1935 Labor Day Hurricane damaged the line, it was rebuilt for cars."
+  },
+  "hemingway": {
+    "seconds": 18.55,
+    "text": "Hemingway House. The writer’s home, now full of six-toed cats. Ernest Hemingway lived here from 1931 to 1939 with his wife Pauline Pfeiffer, and restored the decaying house. He wrote Green Hills of Africa and To Have and Have Not during those years."
+  },
+  "jefferson": {
+    "seconds": 11.5,
+    "text": "Fort Jefferson. A giant brick fort alone in the Gulf. It is the largest brick masonry structure in the Americas, made of more than 16 million bricks on tiny Garden Key."
+  }
+}
